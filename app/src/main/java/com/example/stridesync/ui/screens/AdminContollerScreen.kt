@@ -1,11 +1,15 @@
 package com.example.stridesync.ui.screens
 
+import android.widget.Toast
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowBack
 import androidx.compose.material.icons.filled.Delete
+import androidx.compose.material.icons.filled.FileDownload
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -37,6 +41,26 @@ fun AdminControllerScreen(
     var showDeleteEventDialog by remember { mutableStateOf(false) }
     var selectedTab  by remember { mutableIntStateOf(0) }
 
+    // CR-001: export the participant list as a CSV file chosen by the admin
+    val context = LocalContext.current
+    val exportLauncher = rememberLauncherForActivityResult(
+        ActivityResultContracts.CreateDocument("text/csv")
+    ) { uri ->
+        if (uri != null) {
+            val csv = participantViewModel.buildParticipantCsv(participants)
+            val ok = runCatching {
+                context.contentResolver.openOutputStream(uri)?.use { out ->
+                    out.write(csv.toByteArray(Charsets.UTF_8))
+                }
+            }.isSuccess
+            Toast.makeText(
+                context,
+                if (ok) "Exported ${participants.size} participants" else "Export failed",
+                Toast.LENGTH_SHORT
+            ).show()
+        }
+    }
+
     val tabs = listOf("All", "Pending", "Verified", "Rejected")
     val filtered = when (selectedTab) {
         1 -> participants.filter { it.paymentStatus == PaymentStatus.PENDING }
@@ -58,6 +82,13 @@ fun AdminControllerScreen(
                     navigationIconContentColor = MaterialTheme.colorScheme.onPrimary
                 ),
                 actions = {
+                    IconButton(onClick = {
+                        val name = (event?.title ?: "event").replace(Regex("[^A-Za-z0-9]+"), "_")
+                        exportLauncher.launch("${name}_participants.csv")
+                    }) {
+                        Icon(Icons.Default.FileDownload, "Export CSV",
+                            tint = MaterialTheme.colorScheme.onPrimary)
+                    }
                     IconButton(onClick = { showDeleteEventDialog = true }) {
                         Icon(Icons.Default.Delete, "Delete Event",
                             tint = MaterialTheme.colorScheme.onPrimary)

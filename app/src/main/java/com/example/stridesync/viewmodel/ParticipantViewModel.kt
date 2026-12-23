@@ -5,6 +5,7 @@ import androidx.lifecycle.viewModelScope
 import com.example.stridesync.data.firebase.FirebaseEventRepository
 import com.example.stridesync.data.firebase.FirebaseParticipantRepository
 import com.example.stridesync.data.model.Participant
+import com.example.stridesync.util.CsvExporter
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.launch
@@ -47,4 +48,7 @@ class ParticipantViewModel : ViewModel() {
     }
 
     fun getParticipantsByUser(userId: Long) = participantRepo.getByUser(userId)
+
+    // CR-001: CSV text for the admin export button
+    fun buildParticipantCsv(list: List<Participant>): String = CsvExporter.toCsv(list)
 }

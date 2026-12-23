@@ -22,7 +22,7 @@ import java.util.*
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun MyRegistrationsScreen(
-    userId: Long,
+    userId: String,
     participantViewModel: ParticipantViewModel,
     eventViewModel: EventViewModel,
     onBack: () -> Unit

@@ -19,7 +19,7 @@ import com.example.stridesync.viewmodel.RaceKitViewModel
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun MyKitScreen(
-    userId: Long,
+    userId: String,
     participantViewModel: ParticipantViewModel,
     raceKitViewModel: RaceKitViewModel,
     eventViewModel: EventViewModel,

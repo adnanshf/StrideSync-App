@@ -30,7 +30,7 @@ fun RegistrationScreen(
     participantViewModel: ParticipantViewModel,
     eventViewModel: EventViewModel,
     onBack: () -> Unit,
-    currentUserId: Long = 0L
+    currentUserId: String = ""
 ) {
     val events by eventViewModel.allEvents.collectAsState()
     val event = events.find { it.eventId == eventId }

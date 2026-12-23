@@ -18,6 +18,8 @@ fun AppNavGraph(
     authViewModel: AuthViewModel
 ) {
     val authState by authViewModel.authState.collectAsState()
+    // CR-003: Firebase UID of the logged-in user (was hardcoded to 0L)
+    val currentUserId = authState.currentUser?.userId ?: ""
 
     NavHost(navController = navController, startDestination = NavRoutes.LOGIN) {
 
@@ -77,7 +79,7 @@ fun AppNavGraph(
                 eventId              = eventId,
                 participantViewModel = participantViewModel,
                 eventViewModel       = eventViewModel,
-                currentUserId        = 0L,
+                currentUserId        = currentUserId,
                 onBack               = { navController.popBackStack() }
             )
         }
@@ -117,7 +119,7 @@ fun AppNavGraph(
 
         composable(NavRoutes.MY_REGISTRATIONS) {
             MyRegistrationsScreen(
-                userId               = 0L,
+                userId               = currentUserId,
                 participantViewModel = participantViewModel,
                 eventViewModel       = eventViewModel,
                 onBack               = { navController.popBackStack() }
@@ -126,7 +128,7 @@ fun AppNavGraph(
 
         composable(NavRoutes.MY_KIT) {
             MyKitScreen(
-                userId               = 0L,
+                userId               = currentUserId,
                 participantViewModel = participantViewModel,
                 raceKitViewModel     = raceKitViewModel,
                 eventViewModel       = eventViewModel,

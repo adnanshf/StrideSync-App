@@ -1,30 +1,12 @@
 package com.example.stridesync.data.model
 
-import androidx.room.Entity
-import androidx.room.ForeignKey
-import androidx.room.Index
-import androidx.room.PrimaryKey
-
 enum class RaceCategory { KM_5, KM_10, KM_21, CUSTOM }
 enum class ApparelSize  { XS, S, M, L, XL, XXL }
 enum class Gender       { MALE, FEMALE, OTHER }
 enum class PaymentStatus { PENDING, VERIFIED, REJECTED }
 enum class KitDeliveryMethod { SELF_COLLECT, POSTAGE }
 
-@Entity(
-    tableName = "participants",
-    foreignKeys = [
-        ForeignKey(
-            entity = Event::class,
-            parentColumns = ["eventId"],
-            childColumns = ["eventId"],
-            onDelete = ForeignKey.CASCADE
-        )
-    ],
-    indices = [Index(value = ["eventId"])]
-)
 data class Participant(
-    @PrimaryKey(autoGenerate = true)
     val participantId: Long = 0,
     val eventId: Long,
     val userId: Long = 0,

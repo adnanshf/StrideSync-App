@@ -17,7 +17,7 @@ class FirebaseParticipantRepository {
             Participant(
                 participantId = (data["participantId"] as? Long) ?: id.toLongOrNull() ?: 0L,
                 eventId = (data["eventId"] as? Long) ?: 0L,
-                userId = (data["userId"] as? Long) ?: 0L,
+                userId = data["userId"] as? String ?: "",   // legacy docs stored 0 (Long) -> treated as unassigned
                 fullName = data["fullName"] as? String ?: "",
                 icOrPassport = data["icOrPassport"] as? String ?: "",
                 email = data["email"] as? String ?: "",
@@ -57,7 +57,8 @@ class FirebaseParticipantRepository {
         awaitClose { listener.remove() }
     }
 
-    fun getByUser(userId: Long): Flow<List<Participant>> = callbackFlow {
+    fun getByUser(userId: String): Flow<List<Participant>> = callbackFlow {
+        if (userId.isBlank()) { trySend(emptyList()); close(); return@callbackFlow }
         val listener = col.whereEqualTo("userId", userId)
             .addSnapshotListener { snap, error ->
                 if (error != null) { trySend(emptyList()); return@addSnapshotListener }

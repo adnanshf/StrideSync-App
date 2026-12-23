@@ -47,7 +47,7 @@ class ParticipantViewModel : ViewModel() {
         participantRepo.delete(participant)
     }
 
-    fun getParticipantsByUser(userId: Long) = participantRepo.getByUser(userId)
+    fun getParticipantsByUser(userId: String) = participantRepo.getByUser(userId)
 
     // CR-001: CSV text for the admin export button
     fun buildParticipantCsv(list: List<Participant>): String = CsvExporter.toCsv(list)

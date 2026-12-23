@@ -27,7 +27,7 @@ data class Participant(
     @PrimaryKey(autoGenerate = true)
     val participantId: Long = 0,
     val eventId: Long,
-    val userId: Long = 0,
+    val userId: String = "",   // Firebase Auth UID of the runner who registered
     val fullName: String,
     val icOrPassport: String,
     val email: String,

@@ -46,5 +46,5 @@ class ParticipantViewModel : ViewModel() {
         participantRepo.delete(participant)
     }
 
-    fun getParticipantsByUser(userId: Long) = participantRepo.getByUser(userId)
+    fun getParticipantsByUser(userId: String) = participantRepo.getByUser(userId)
 }
